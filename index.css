@@ -1,0 +1,303 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(248, 255, 253);
+    color: rgb(54, 54, 54);
+    line-height: 1.6;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    background: rgb(46, 46, 46);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative; /* add this */
+}
+
+.logo{
+    height: 60px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+    border-radius: 30px;
+}
+
+.logo:hover{
+    transform: scale(1.05);
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-left: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.site-title{
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    position: absolute;
+    text-align: center;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+
+nav ul li a{
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover{
+    color: #c94f7c;
+}
+
+header{
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #fa77a2, #f8bbd0, #f795b7);
+    color: #222;
+    margin: 40px 20px;
+    border-radius: 12px;
+}
+
+header h1{
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #111;
+    align-items: center
+}
+
+#title{
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.description{
+    max-width: 600px;
+    margin: auto;
+    color: #666;
+}
+
+.sketch{
+    padding: 60px;
+    text-align: center;
+}
+
+.sketch h2{
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.container,
+.container-two{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.container-two{
+    margin-top: 30px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.thesis{
+    margin-top: 50px;
+}
+
+.thesis-single{
+    margin-top: 50px;
+}
+
+.thesis-single-card{
+    height: 900px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.thesis-single .item img{
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.item{
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.item:hover{
+    transform: translateY(-5px);
+}
+
+.item img{
+   width: 100%;
+   border-radius: 10px;
+   margin-bottom: 10px;
+}
+
+.item p{
+    font-size: 15px;
+    color: #555;
+}
+
+footer{
+    text-align: center;
+    padding: 20px;
+    background: rgb(46, 46, 46);
+    color: white;
+    margin-top: 60px;
+}
+
+/* Large tablets and small laptops */
+@media (max-width: 1024px){
+    nav{
+        padding: 14px 28px;
+    }
+
+    nav ul{
+        gap: 20px;
+    }
+
+    .site-title{
+        font-size: 20px;
+    }
+
+    .sketch{
+        padding: 40px 24px;
+    }
+
+    .container,
+    .container-two{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .thesis-single-card{
+        height: auto;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px){
+    nav{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .site-title{
+        position: static;
+        transform: none;
+        width: 100%;
+        order: 1;
+        font-size: 22px;
+        text-align: center;
+        pointer-events: auto;
+    }
+
+    nav ul{
+        width: 100%;
+        order: 2;
+        justify-content: center;
+        gap: 18px;
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+
+    header{
+        margin: 20px 12px;
+        padding: 48px 16px;
+    }
+
+    header h1{
+        font-size: 32px;
+    }
+
+    .sketch{
+        padding: 30px 16px;
+    }
+
+    .sketch h2{
+        margin-bottom: 24px;
+        font-size: 26px;
+    }
+
+    .container,
+    .container-two{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px){
+    .logo{
+        height: 48px;
+    }
+
+    .site-title{
+        font-size: 19px;
+    }
+
+    nav ul{
+        gap: 12px;
+    }
+
+    nav ul li a{
+        font-size: 14px;
+    }
+
+    header{
+        padding: 36px 14px;
+    }
+
+    header h1{
+        font-size: 27px;
+    }
+
+    #title{
+        font-size: 16px;
+    }
+
+    .description{
+        font-size: 14px;
+    }
+
+    .sketch{
+        padding: 24px 12px;
+    }
+
+    .item{
+        padding: 12px;
+    }
+
+    .item p{
+        font-size: 14px;
+    }
+
+    footer{
+        margin-top: 40px;
+        padding: 16px;
+    }
+}
+
